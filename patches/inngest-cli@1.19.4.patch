@@ -1,0 +1,16 @@
+--- a/postinstall.js
++++ b/postinstall.js
+@@ -121,12 +121,8 @@
+         debug("targetPath:", targetPath);
+         const strategies = {
+             [KnownExtension.Tar]: () => {
+-                var _a;
+                 debug("unpacking using tar strategy");
+-                const untar = tar.extract({ cwd: targetPath });
+-                untar.on("error", reject);
+-                untar.on("end", () => resolve());
+-                (_a = res.body) === null || _a === void 0 ? void 0 : _a.pipe(untar);
++                tar.extract({ cwd: targetPath, input: res.body }).then(resolve, reject);
+             },
+             [KnownExtension.Zip]: () => {
+                 debug("unpacking using zip strategy");
